@@ -17,6 +17,7 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0.0
+    score = 0
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
@@ -37,6 +38,7 @@ def main():
         screen.fill("black")
 
         updatable.update(dt)
+        score += 1
 
         for asteroid in asteroids:
             for shot in shots:
@@ -50,6 +52,7 @@ def main():
                 log_event("player_hit")
 
                 print("Game over!")
+                print(f"Score: {score}")
 
                 sys.exit()
         
